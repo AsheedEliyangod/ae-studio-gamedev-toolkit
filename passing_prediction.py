@@ -3,6 +3,8 @@ import math
 from football_lab import rolling_pass
 
 def predict(origin, receiver, velocity, deceleration=1.5, arrival_speed=2.0, horizon=5.0, step=0.01):
+    if any(len(p) != 2 for p in (origin, receiver, velocity)):
+        raise ValueError("Expected two-dimensional coordinates")
     values = (*origin, *receiver, *velocity, deceleration, arrival_speed, horizon, step)
     if not all(math.isfinite(x) for x in values) or not 0 < step <= horizon <= 30 or horizon/step > 100000:
         raise ValueError("Invalid prediction inputs or sampling budget")
