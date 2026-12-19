@@ -16,6 +16,8 @@ def performance(path):
         reader = csv.DictReader(f)
         if not reader.fieldnames or "frame_ms" not in reader.fieldnames:
             raise ValueError("CSV requires frame_ms column")
+        if reader.fieldnames.count("frame_ms") != 1:
+            raise ValueError("CSV requires exactly one frame_ms column")
         try:
             samples = [float(row["frame_ms"]) for row in reader]
         except (TypeError, ValueError) as exc:
