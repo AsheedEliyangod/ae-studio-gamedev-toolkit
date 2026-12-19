@@ -1,0 +1,36 @@
+"""Read-only game project diagnostics. Python 3.10+."""
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+from statistics import mean
+
+def doctor(root):
+    root = Path(root)
+    required = ["Assets", "Packages/manifest.json", "ProjectSettings/ProjectVersion.txt"]
+    return {"missing": [p for p in required if not (root / p).exists()]}
+
+def performance(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        samples = [float(row["frame_ms"]) for row in csv.DictReader(f)]
+    if not samples or any(not math.isfinite(x) or x <= 0 for x in samples):
+        raise ValueError("Expected positive finite frame_ms samples")
+    ordered = sorted(samples)
+    return {"frames": len(samples), "average_fps": 1000 / mean(samples),
+            "p95_frame_ms": ordered[math.ceil(.95 * len(samples)) - 1]}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["doctor", "performance"])
+    parser.add_argument("path")
+    args = parser.parse_args()
+    try:
+        result = doctor(args.path) if args.command == "doctor" else performance(args.path)
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, indent=2))
+    return int(bool(result.get("missing")))
+
+if __name__ == "__main__":
+    raise SystemExit(main())
