@@ -13,7 +13,13 @@ def doctor(root):
 
 def performance(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
-        samples = [float(row["frame_ms"]) for row in csv.DictReader(f)]
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or "frame_ms" not in reader.fieldnames:
+            raise ValueError("CSV requires frame_ms column")
+        try:
+            samples = [float(row["frame_ms"]) for row in reader]
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Invalid frame_ms sample") from exc
     if not samples or any(not math.isfinite(x) or x <= 0 for x in samples):
         raise ValueError("Expected positive finite frame_ms samples")
     ordered = sorted(samples)
