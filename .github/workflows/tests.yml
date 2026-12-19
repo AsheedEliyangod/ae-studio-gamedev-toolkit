@@ -15,3 +15,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest -v
+      - run: python -m pip install .
+      - run: ae-toolkit --help
+      - run: ae-toolkit performance examples/frames.csv
