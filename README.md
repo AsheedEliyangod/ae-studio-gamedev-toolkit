@@ -1,34 +1,58 @@
 # AE Studio GameDev Toolkit
 
-Dependency-free Python utilities for game developers. Early development candidate; not yet a stable release.
+Open-source, local-first diagnostics for game developers. Inspect Unity projects, analyze frame-time captures, review mesh budgets and experiment with football simulation algorithms using Python.
+
+**Status:** pre-release development. MIT licensed. Python 3.10+. No third-party runtime dependencies.
 
 ## Quick start
 
-Requires Python 3.10+. Clone this repository and run commands from its root.
-
 ```sh
-python toolkit.py doctor /path/to/UnityProject
-python toolkit.py performance examples/frames.csv
-python asset_validator.py /path/to/Assets
-python football_lab.py 20 --deceleration 1.5 --arrival-speed 2
-python release_checker.py . README.md LICENSE
-python -m unittest -v
+git clone --branch dev/v0.1.0 https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit.git
+cd ae-studio-gamedev-toolkit
+python -m pip install .
+ae-toolkit --help
+ae-toolkit performance examples/frames.csv
 ```
 
-## Features and scope
+## Command reference
 
-| Utility | Purpose | Limitation |
-|---|---|---|
-| Project doctor | Required Unity paths | Not a build test |
-| Performance | Average FPS and p95 frame time | CSV input only |
-| Asset validator | Exact duplicates and large files | No license verification |
-| Football lab | Idealized rolling pass | No collisions or tactical AI |
-| Release checker | Required nonempty files | Not a release certification |
+| Command | Purpose |
+| --- | --- |
+| doctor PROJECT | Unity project configuration |
+| assets DIRECTORY | Duplicate and oversized files |
+| references PROJECT | Potential unresolved Unity GUIDs |
+| mesh REPORT.json | Triangle budgets |
+| performance FRAMES.csv | FPS and frame-time statistics |
+| compare BASE.csv NEW.csv | Performance changes |
+| report BASE.csv NEW.csv OUTPUT.html | Offline visual comparison |
+| health PROJECT OUTPUT.html | Combined project diagnostics |
+| release DIRECTORY FILE [FILE ...] | Required release files |
+| pass DISTANCE | Rolling ball model |
+| predict --origin X Y --receiver X Y --velocity X Y | Receiver prediction |
+| lanes SCENARIO.json | Static passing lane analysis |
+| rank SCENARIO.json | Candidate pass ranking |
+| intercept SCENARIO.json | Dynamic interception model |
 
-All utilities are read-only. No API keys or paid services are required.
+Use `ae-toolkit COMMAND --help` for options.
 
-See [quickstart](docs/quickstart.md), [modules](docs/modules.md), [contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
+## Engine integrations
+
+- [Unity and Blender exporters](docs/engine-exporters.md)
+- [Engine acceptance protocol](docs/engine-acceptance.md)
+- [HTML performance reports](docs/html-reports.md)
+- [Project health reports](docs/health-report.md)
+- [Football scenarios](docs/football-cli.md)
+
+## Testing and limitations
+
+Run `python -m unittest -v`. [GitHub Actions](https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit/actions) tests Windows, Linux and macOS with Python 3.10 and 3.12. Check the run for the exact revision you use. Live engine exporter acceptance and browser visual verification remain pending.
+
+Unity reference scanning is heuristic. Football models are simplified experiments, not a complete match engine. Reports may contain local asset names and paths; review before sharing. Use trusted local inputs. No proprietary Soccer FC assets are included.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). Reproducible bug reports and small tested contributions are welcome.
 
 ## License
 
-MIT. Independent tools; no commercial Soccer FC assets or source code included.
+[MIT](LICENSE).
