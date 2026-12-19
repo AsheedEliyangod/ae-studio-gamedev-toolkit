@@ -12,7 +12,7 @@ def scan_references(root):
     known, findings, skipped = set(), [], []
     roots = [root/"Assets",root/"Packages",root/"Library/PackageCache"]
     for folder in roots:
-        for p in folder.rglob("*.meta"):
+        for p in sorted(folder.rglob("*.meta")):
             if p.is_symlink():
                 continue
             try:
@@ -21,7 +21,7 @@ def scan_references(root):
                     known.add(match.group(1).lower())
             except (OSError,UnicodeError):
                 skipped.append(str(p.relative_to(root)))
-    for p in (root/"Assets").rglob("*"):
+    for p in sorted((root/"Assets").rglob("*")):
         if p.is_symlink() or p.suffix.lower() not in EXTENSIONS or not p.is_file():
             continue
         try:
