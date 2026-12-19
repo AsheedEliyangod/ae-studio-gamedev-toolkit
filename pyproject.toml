@@ -15,4 +15,4 @@ dependencies = []
 ae-toolkit = "ae_toolkit:main"
 
 [tool.setuptools]
-py-modules = ["ae_toolkit", "toolkit", "unity_diagnostics", "asset_validator", "football_lab", "release_checker", "mesh_diagnostics", "passing_prediction", "passing_lanes", "pass_selection", "performance_compare", "unity_references", "interception"]
+py-modules = ["ae_toolkit", "toolkit", "unity_diagnostics", "asset_validator", "football_lab", "release_checker", "mesh_diagnostics", "passing_prediction", "passing_lanes", "pass_selection", "performance_compare", "unity_references", "interception", "html_report"]
