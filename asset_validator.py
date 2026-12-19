@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 def scan(root, max_bytes=10*1024*1024):
+    if type(max_bytes) is not int or max_bytes < 1:
+        raise ValueError("max_bytes must be a positive integer")
     root = Path(root)
     if not root.is_dir():
         raise ValueError("Asset directory does not exist")
