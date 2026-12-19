@@ -6,6 +6,7 @@ from unity_diagnostics import inspect_project
 from asset_validator import scan
 from football_lab import rolling_pass
 from release_checker import check
+from mesh_diagnostics import inspect_mesh_report
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
@@ -17,6 +18,9 @@ def main(argv=None):
             s.add_argument("--max-bytes", type=int, default=10485760)
         if name == "release":
             s.add_argument("required", nargs="+")
+    s = sub.add_parser("mesh")
+    s.add_argument("path")
+    s.add_argument("--triangle-budget", type=int, default=50000)
     s = sub.add_parser("pass")
     s.add_argument("distance", type=float)
     s.add_argument("--deceleration", type=float, default=1.5)
@@ -31,6 +35,8 @@ def main(argv=None):
             if a.max_bytes <= 0:
                 raise ValueError("max-bytes must be positive")
             result = scan(a.path, a.max_bytes)
+        elif a.command == "mesh":
+            result = inspect_mesh_report(a.path, a.triangle_budget)
         elif a.command == "release":
             result = check(a.path, a.required)
         else:
