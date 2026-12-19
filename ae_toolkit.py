@@ -12,6 +12,7 @@ from performance_compare import compare
 from unity_references import scan_references
 from interception import interception_risk
 from html_report import write_report
+from health_report import write_health_report
 from release_checker import check
 from mesh_diagnostics import inspect_mesh_report
 
@@ -49,6 +50,10 @@ def main(argv=None):
     s.add_argument("baseline")
     s.add_argument("candidate")
     s.add_argument("output")
+    s = sub.add_parser("health")
+    s.add_argument("path")
+    s.add_argument("output")
+    s.add_argument("--frames")
     a = p.parse_args(argv)
     try:
         if a.command == "doctor":
@@ -79,6 +84,8 @@ def main(argv=None):
             result = scan_references(a.path)
         elif a.command == "report":
             result = write_report(a.baseline, a.candidate, a.output)
+        elif a.command == "health":
+            result = write_health_report(a.path, a.output, a.frames)
         elif a.command == "release":
             result = check(a.path, a.required)
         else:
