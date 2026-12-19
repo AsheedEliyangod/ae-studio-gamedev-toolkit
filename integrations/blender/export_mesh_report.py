@@ -16,7 +16,8 @@ def export_report(path):
             records.append({"name": obj.name, "triangles": len(mesh.loop_triangles)})
         finally:
             evaluated.to_mesh_clear()
-    Path(path).write_text(json.dumps(records, indent=2), encoding="utf-8")
+    with Path(path).open("x", encoding="utf-8") as output:
+        json.dump(records, output, indent=2)
 
 if __name__ == "__main__":
     if not bpy.data.filepath:
