@@ -1,0 +1,25 @@
+name: Package validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: python scripts/check_distribution.py
+      - run: python -m venv /tmp/ae-package-test
+      - run: /tmp/ae-package-test/bin/python -m pip install dist/*.whl
+      - run: cd /tmp && /tmp/ae-package-test/bin/ae-toolkit --help
+      - run: /tmp/ae-package-test/bin/ae-toolkit performance examples/frames.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-distributions
+          path: dist/

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ae-studio-gamedev-toolkit"
+version = "0.1.0"
+description = "Read-only game development diagnostics and simulation utilities"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit"
+Issues = "https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit/issues"
+
+[project.scripts]
+ae-toolkit = "ae_toolkit:main"
+
+[tool.setuptools]
+py-modules = ["ae_toolkit", "toolkit", "unity_diagnostics", "asset_validator", "football_lab", "release_checker", "mesh_diagnostics", "passing_prediction", "passing_lanes", "pass_selection", "performance_compare", "unity_references", "interception", "html_report", "health_report"]
