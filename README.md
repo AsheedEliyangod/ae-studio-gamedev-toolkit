@@ -49,7 +49,7 @@ Use `ae-toolkit COMMAND --help` for options.
 
 ## Testing and limitations
 
-Run `python -m unittest -v`. [GitHub Actions](https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit/actions) tests Windows, Linux and macOS with Python 3.10 and 3.12. Check the run for the exact revision you use. Live engine exporter acceptance and browser visual verification remain pending.
+Run `python -m unittest -v`. [GitHub Actions](https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit/actions) tests Windows, Linux and macOS with Python 3.10 and 3.12. Check the run for the exact revision you use. The Unity exporter passed a [3,600-frame live capture](docs/validation/unity-full-capture.md). Blender exporter acceptance is deferred to v0.2.0; its script is an experimental preview. Browser visual verification remains pending.
 
 Unity reference scanning is heuristic. Football models are simplified experiments, not a complete match engine. Reports may contain local asset names and paths; review before sharing. Use trusted local inputs. No proprietary Soccer FC assets are included.
 
