@@ -1,0 +1,44 @@
+"""Unified read-only toolkit command line."""
+import argparse
+import json
+from toolkit import performance
+from unity_diagnostics import inspect_project
+from asset_validator import scan
+from football_lab import rolling_pass
+from release_checker import check
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="command", required=True)
+    for name in ("doctor", "performance", "assets", "release"):
+        s = sub.add_parser(name)
+        s.add_argument("path")
+        if name == "assets":
+            s.add_argument("--max-bytes", type=int, default=10485760)
+        if name == "release":
+            s.add_argument("required", nargs="+")
+    s = sub.add_parser("pass")
+    s.add_argument("distance", type=float)
+    s.add_argument("--deceleration", type=float, default=1.5)
+    s.add_argument("--arrival-speed", type=float, default=1.0)
+    a = p.parse_args(argv)
+    try:
+        if a.command == "doctor":
+            result = inspect_project(a.path)
+        elif a.command == "performance":
+            result = performance(a.path)
+        elif a.command == "assets":
+            if a.max_bytes <= 0:
+                raise ValueError("max-bytes must be positive")
+            result = scan(a.path, a.max_bytes)
+        elif a.command == "release":
+            result = check(a.path, a.required)
+        else:
+            result = rolling_pass(a.distance, a.deceleration, a.arrival_speed)
+    except (OSError, ValueError, KeyError) as exc:
+        p.error(str(exc))
+    print(json.dumps(result, indent=2))
+    return int(bool(result.get("issues")) or result.get("ready") is False)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
