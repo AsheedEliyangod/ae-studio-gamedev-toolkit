@@ -15,5 +15,7 @@ class ReportTests(unittest.TestCase):
             b.write_text("frame_ms\n10\n")
             write_report(a,b,o)
             self.assertIn("Improved",o.read_text())
+            self.assertIn("bar candidate",o.read_text())
+            self.assertIn("width:100.000%",o.read_text())
             with self.assertRaises(FileExistsError):
                 write_report(a,b,o)
