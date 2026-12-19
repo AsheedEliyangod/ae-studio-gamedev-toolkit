@@ -40,7 +40,8 @@ def main(argv=None):
     for name in ("lanes", "rank", "intercept"):
         s = sub.add_parser(name)
         s.add_argument("path", help="JSON scenario file")
-        s.add_argument("--radius", type=float, default=1.5)
+        if name != "intercept":
+            s.add_argument("--radius", type=float, default=1.5)
     s = sub.add_parser("compare")
     s.add_argument("baseline")
     s.add_argument("candidate")
