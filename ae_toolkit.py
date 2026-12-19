@@ -5,6 +5,7 @@ from toolkit import performance
 from unity_diagnostics import inspect_project
 from asset_validator import scan
 from football_lab import rolling_pass
+from passing_prediction import predict
 from release_checker import check
 from mesh_diagnostics import inspect_mesh_report
 
@@ -25,6 +26,10 @@ def main(argv=None):
     s.add_argument("distance", type=float)
     s.add_argument("--deceleration", type=float, default=1.5)
     s.add_argument("--arrival-speed", type=float, default=1.0)
+    s = sub.add_parser("predict")
+    for name in ("origin", "receiver", "velocity"):
+        s.add_argument("--"+name, nargs=2, type=float, required=True)
+    s.add_argument("--horizon", type=float, default=5)
     a = p.parse_args(argv)
     try:
         if a.command == "doctor":
@@ -37,6 +42,9 @@ def main(argv=None):
             result = scan(a.path, a.max_bytes)
         elif a.command == "mesh":
             result = inspect_mesh_report(a.path, a.triangle_budget)
+        elif a.command == "predict":
+            prediction = predict(a.origin, a.receiver, a.velocity, horizon=a.horizon)
+            result = {"found": prediction is not None, "prediction": prediction}
         elif a.command == "release":
             result = check(a.path, a.required)
         else:
