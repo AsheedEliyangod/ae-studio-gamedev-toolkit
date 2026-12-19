@@ -8,6 +8,8 @@ from football_lab import rolling_pass
 from passing_prediction import predict
 from passing_lanes import analyze_lane
 from pass_selection import rank_passes
+from performance_compare import compare
+from unity_references import scan_references
 from release_checker import check
 from mesh_diagnostics import inspect_mesh_report
 
@@ -36,6 +38,11 @@ def main(argv=None):
         s = sub.add_parser(name)
         s.add_argument("path", help="JSON scenario file")
         s.add_argument("--radius", type=float, default=1.5)
+    s = sub.add_parser("compare")
+    s.add_argument("baseline")
+    s.add_argument("candidate")
+    s = sub.add_parser("references")
+    s.add_argument("path")
     a = p.parse_args(argv)
     try:
         if a.command == "doctor":
@@ -58,6 +65,10 @@ def main(argv=None):
                 result = analyze_lane(scenario["origin"], scenario["target"], scenario["defenders"], a.radius)
             else:
                 result = {"candidates": rank_passes(scenario["origin"], scenario["receivers"], scenario["defenders"], a.radius)}
+        elif a.command == "compare":
+            result = compare(a.baseline, a.candidate)
+        elif a.command == "references":
+            result = scan_references(a.path)
         elif a.command == "release":
             result = check(a.path, a.required)
         else:
