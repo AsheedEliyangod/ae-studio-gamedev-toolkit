@@ -14,6 +14,10 @@ ae-toolkit --help
 ae-toolkit performance examples/frames.csv
 ```
 
+## Try a complete example
+
+Follow the [reproducible benchmark demo](docs/benchmark-demo.md) to compare two synthetic frame-time captures and generate an offline HTML report. No game engine is required for this example.
+
 ## Command reference
 
 | Command | Purpose |
