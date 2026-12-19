@@ -17,8 +17,14 @@ def performance(path):
     if not samples or any(not math.isfinite(x) or x <= 0 for x in samples):
         raise ValueError("Expected positive finite frame_ms samples")
     ordered = sorted(samples)
+    slowest = ordered[-max(1, math.ceil(.01 * len(samples))):]
     return {"frames": len(samples), "average_fps": 1000 / mean(samples),
-            "p95_frame_ms": ordered[math.ceil(.95 * len(samples)) - 1]}
+            "p95_frame_ms": ordered[math.ceil(.95 * len(samples)) - 1],
+            "p99_frame_ms": ordered[math.ceil(.99 * len(samples)) - 1],
+            "one_percent_low_fps": 1000 / mean(slowest),
+            "max_frame_ms": ordered[-1],
+            "frames_over_33_33_ms": sum(x > 1000/30 for x in samples),
+            "frames_over_50_ms": sum(x > 50 for x in samples)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
