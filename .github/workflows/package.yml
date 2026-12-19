@@ -14,6 +14,7 @@ jobs:
       - run: python -m pip install build twine
       - run: python -m build
       - run: python -m twine check dist/*
+      - run: python scripts/check_distribution.py
       - run: python -m venv /tmp/ae-package-test
       - run: /tmp/ae-package-test/bin/python -m pip install dist/*.whl
       - run: cd /tmp && /tmp/ae-package-test/bin/ae-toolkit --help
