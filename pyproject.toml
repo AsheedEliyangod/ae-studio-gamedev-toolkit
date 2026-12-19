@@ -11,6 +11,10 @@ readme = "README.md"
 license = {file = "LICENSE"}
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit"
+Issues = "https://github.com/AsheedEliyangod/ae-studio-gamedev-toolkit/issues"
+
 [project.scripts]
 ae-toolkit = "ae_toolkit:main"
 
