@@ -6,6 +6,8 @@ from unity_diagnostics import inspect_project
 from asset_validator import scan
 from football_lab import rolling_pass
 from passing_prediction import predict
+from passing_lanes import analyze_lane
+from pass_selection import rank_passes
 from release_checker import check
 from mesh_diagnostics import inspect_mesh_report
 
@@ -30,6 +32,10 @@ def main(argv=None):
     for name in ("origin", "receiver", "velocity"):
         s.add_argument("--"+name, nargs=2, type=float, required=True)
     s.add_argument("--horizon", type=float, default=5)
+    for name in ("lanes", "rank"):
+        s = sub.add_parser(name)
+        s.add_argument("path", help="JSON scenario file")
+        s.add_argument("--radius", type=float, default=1.5)
     a = p.parse_args(argv)
     try:
         if a.command == "doctor":
@@ -45,11 +51,18 @@ def main(argv=None):
         elif a.command == "predict":
             prediction = predict(a.origin, a.receiver, a.velocity, horizon=a.horizon)
             result = {"found": prediction is not None, "prediction": prediction}
+        elif a.command in ("lanes", "rank"):
+            with open(a.path, encoding="utf-8") as f:
+                scenario = json.load(f)
+            if a.command == "lanes":
+                result = analyze_lane(scenario["origin"], scenario["target"], scenario["defenders"], a.radius)
+            else:
+                result = {"candidates": rank_passes(scenario["origin"], scenario["receivers"], scenario["defenders"], a.radius)}
         elif a.command == "release":
             result = check(a.path, a.required)
         else:
             result = rolling_pass(a.distance, a.deceleration, a.arrival_speed)
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         p.error(str(exc))
     print(json.dumps(result, indent=2))
     return int(bool(result.get("issues")) or result.get("ready") is False)
